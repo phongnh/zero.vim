@@ -33,7 +33,7 @@ import autoload 'zero/toggle.vim' as ZeroToggle
 
 augroup ZeroVimToggleSetup
     autocmd!
-    if v:vim_did_init
+    if get(v:, 'vim_did_init', 0) || !has('vim_starting')
         ZeroToggle.Setup()
     else
         autocmd VimEnter * ZeroToggle.Setup()

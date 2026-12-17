@@ -31,7 +31,7 @@ endif
 
 augroup ZeroVimToggleSetup
     autocmd!
-    if v:vim_did_init
+    if get(v:, 'vim_did_init', 0) || !has('vim_starting')
         call zero#toggle#Setup()
     else
         autocmd VimEnter * call zero#toggle#Setup()
